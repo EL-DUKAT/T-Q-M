@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>”9Ø4 Coraz¨®n 3D Amor ”9Ø4</title>
+  <title>â€9Ã˜4 CorazÂ¨Â®n 3D Amor â€9Ã˜4</title>
   <style>
     body {
       margin: 0;
@@ -23,7 +23,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   document.body.appendChild(renderer.domElement);
 
-  // === Coraz¨®n perfecto y peque0Š9o ===
+  // === CorazÂ¨Â®n perfecto y pequeÂ0Å 9o ===
   function createPerfectHeart() {
     const shape = new THREE.Shape();
     const x = 0, y = 0;
@@ -58,19 +58,19 @@
   scene.add(pointLight);
   scene.add(new THREE.AmbientLight(0x404040));
 
-  // === Estrellas peque0Š9as sincronizadas y fuera del c¨ªrculo de texto ===
+  // === Estrellas pequeÂ0Å 9as sincronizadas y fuera del cÂ¨Âªrculo de texto ===
   const starCount = 500;
   const starsGeometry = new THREE.BufferGeometry();
   const starPositions = new Float32Array(starCount * 3);
 
-  const safeRadius = 20; // Evitar que estrellas est¨¦n dentro del c¨ªrculo de palabras
+  const safeRadius = 20; // Evitar que estrellas estÂ¨Â¦n dentro del cÂ¨Âªrculo de palabras
 
   for (let i = 0; i < starCount; i++) {
     let x, y;
     do {
       x = (Math.random() - 0.5) * 300;
       y = (Math.random() - 0.5) * 300;
-    } while (Math.sqrt(x*x + y*y) < safeRadius); // Asegura que no est¨¦ dentro del c¨ªrculo
+    } while (Math.sqrt(x*x + y*y) < safeRadius); // Asegura que no estÂ¨Â¦ dentro del cÂ¨Âªrculo
 
     starPositions[i*3] = x;
     starPositions[i*3+1] = y;
@@ -86,11 +86,10 @@
   const stars = new THREE.Points(starsGeometry, starMaterial);
   scene.add(stars);
 
-  // === Frases alrededor del coraz¨®n ===
+  // === Frases alrededor del corazÂ¨Â®n ===
   const baseTexts = [
-    "TE AMO", "TE QUIERO ", "”9Ø4", "ERES MI VIDA",
-    "SIEMPRE JUNTOS", "MI PRINCESA ", "MI CIELO",
-    "CONTIGO TODO", "MI MIMUNDO ", "TQM", "”9Ø5"
+    "TE AMO", "TE QUIERO ", "ERES MI VIDA",
+    "SIEMPRE JUNTOS", "MI PRINCESA ", "MI CIELO", "MI MIMUNDO ", "TQM"
   ];
   const texts = [];
   for(let i=0;i<3;i++) texts.push(...baseTexts);
@@ -122,12 +121,12 @@
     textSprites.push({sprite,angle});
   });
 
-  // === Animaci¨®n ===
+  // === AnimaciÂ¨Â®n ===
   let starPulse = 0;
   function animate(){
     requestAnimationFrame(animate);
 
-    // Coraz¨®n gira
+    // CorazÂ¨Â®n gira
     heartMesh.rotation.y -= 0.008;
     heartMesh.rotation.x = 0.2;
 
@@ -143,7 +142,7 @@
     });
 
     // Pulso lento y sincronizado de estrellas
-    starPulse += 0.01; // ”9è7 M¨¢s lento que antes
+    starPulse += 0.01; // â€9Ã¨7 MÂ¨Â¢s lento que antes
     const brightness = (Math.sin(starPulse)+1)/2; // Oscila entre 0 y 1
     const colors = [];
     for(let i=0;i<starCount;i++){
